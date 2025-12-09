@@ -3,13 +3,27 @@
  */
 package uni1a;
 
+import java.util.ArrayList;
+
+
 // Subclase Pelicula que extiende de ContenidoAudiovisual
 public class Pelicula extends ContenidoAudiovisual {
     private String estudio;
+    private ArrayList<Actor> actores;
+    private ArrayList<Temporada> temporadas;
+
+
 
     public Pelicula(String titulo, int duracionEnMinutos, String genero, String estudio) {
         super(titulo, duracionEnMinutos, genero);
         this.estudio = estudio;
+        this.actores = new ArrayList<>();
+        this.temporadas = new ArrayList<>();
+
+    }
+    public Pelicula(String titulo, String genero, int duracionEnMinutos) {
+        super(titulo, duracionEnMinutos, genero);
+        this.estudio = "Desconocido";
     }
 
     public String getEstudio() {
@@ -30,4 +44,19 @@ public class Pelicula extends ContenidoAudiovisual {
         System.out.println("Estudio: " + estudio);
         System.out.println();
     }
+    public void agregarActor(Actor actor) {
+        this.actores.add(actor);
+    }
+    public ArrayList<Temporada> getTemporadas() {
+        return temporadas;
+    }
+    
+
+    public void setTemporadas(ArrayList<Temporada> temporadas) {
+        this.temporadas = temporadas;
+    }
+    public ArrayList<Actor> getActores() {
+        return actores;
+    }
+
 }
